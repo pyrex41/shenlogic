@@ -44,7 +44,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y sbcl luajit
           git clone https://github.com/pyrex41/shen-cl.git ../shen-cl
-          git -C ../shen-cl checkout --detach 096543f8a96bcdafe384a6e7c7484a74ceefc03a
+          git -C ../shen-cl checkout --detach 2eff0cd96555d7866e33e02b0c820b2f2c1e831f
           make -C ../shen-cl fetch-tarver
           make -C ../shen-cl precompile SHEN="$(pwd)/../shen-go/.bin/shen-go"
           make -C ../shen-cl build-sbcl
