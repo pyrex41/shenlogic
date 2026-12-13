@@ -84,7 +84,7 @@ The implemented system combines the following properties:
 8. A failed search, rejected law, solver error, missing solver, or inconclusive
    solver result cannot write the source file.
 9. The portable implementation uses Shen's integrated Prolog and is exercised
-   across shen-go, shen-cl, and shen-lua.
+   across shen-go, shen-jit, and shen-lua.
 
 These properties make a credible systems contribution. For a full research
 paper, they must be distilled into one primary technical claim rather than

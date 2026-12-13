@@ -29,7 +29,7 @@ markers. The suite also checks the byte-canonical SLIR v2 marker.
 
 ## Host policy
 
-Per-change checks require the pinned shen-go, shen-cl, and shen-lua hosts.
+Per-change checks require the pinned shen-go, shen-jit, and shen-lua hosts.
 Nightly and release checks may add shen-rust, ShenScript, and other conforming
 41.2 ports. Host revisions are recorded in `toolchain.lock`; no floating
 checkout is a release input.

@@ -13,7 +13,7 @@ true again.
 ShenLogic is implemented entirely in Shen and is portable across
 conforming Shen 41.2 implementations. The regression suite currently
 passes on [shen-go](https://github.com/pyrex41/shen-go),
-[shen-cl](https://github.com/pyrex41/shen-cl), and
+[shen-jit](https://github.com/tizoc/shen-jit), and
 [shen-lua](https://github.com/pyrex41/shen-lua).
 
 ## From code to logic
@@ -169,7 +169,7 @@ make repair-check
 make bifrost
 ```
 
-`make bifrost` tests shen-go, shen-cl, and shen-lua when they are installed.
+`make bifrost` tests shen-go, shen-jit, and shen-lua when they are installed.
 Set `BIFROST_IMPLS` to select another Bifrost host list.
 
 Translate the factorial example:
@@ -293,7 +293,7 @@ make shellcheck       # shell wrappers when ShellCheck is installed
 make certify          # deterministic certificate bundle
 make backend-check    # Z3 and TPTP4X checks when installed
 make proof            # Lean checks when installed
-make bifrost          # shen-go, shen-cl, and shen-lua conformance
+make bifrost          # shen-go, shen-jit, and shen-lua conformance
 make yggdrasil-stage1 # standalone Go packaging gate
 make package          # reproducible source archive and SHA-256 manifest
 make test-all         # regression, host, proof, backend, and repair gates
