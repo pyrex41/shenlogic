@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   shen:
-    name: Shen 41.2 (go, cl, lua)
+    name: Shen (go, jit, lua)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,16 +38,21 @@ jobs:
           git -C ../bifrost checkout --detach e3ae091afabbf95aba717bc75d912814f2ecb45c
           go -C ../bifrost build -o .bin/bifrost .
 
-      - name: Resolve pinned shen-cl and shen-lua checkouts
+      - name: Resolve pinned shen-jit and shen-lua checkouts
         run: |
           set -eu
           sudo apt-get update
-          sudo apt-get install -y sbcl luajit
-          git clone https://github.com/pyrex41/shen-cl.git ../shen-cl
-          git -C ../shen-cl checkout --detach 2eff0cd96555d7866e33e02b0c820b2f2c1e831f
-          make -C ../shen-cl fetch-tarver
-          make -C ../shen-cl precompile SHEN="$(pwd)/../shen-go/.bin/shen-go"
-          make -C ../shen-cl build-sbcl
+          sudo apt-get install -y luajit
+          SHEN_JIT_VERSION=0.11
+          SHEN_JIT_SHA256=08c44e320e5be3f5b008a01e90c8595869c5bcbf2cd468ff47bf9000c3b8b210
+          mkdir -p ../shen-jit
+          curl -fsSL --retry 3 -o /tmp/shen-jit.tar.gz "https://github.com/tizoc/shen-jit/releases/download/v${SHEN_JIT_VERSION}/shen-jit-${SHEN_JIT_VERSION}.tar.gz"
+          echo "${SHEN_JIT_SHA256}  /tmp/shen-jit.tar.gz" | sha256sum -c -
+          tar -C ../shen-jit --strip-components=1 -xzf /tmp/shen-jit.tar.gz
+          rm /tmp/shen-jit.tar.gz
+          make -C ../shen-jit
+          ../shen-jit/build/shen-jit --version
+          echo "$(cd ../shen-jit/build && pwd)" >> "$GITHUB_PATH"
           git clone https://github.com/pyrex41/shen-lua.git ../shen-lua
           git -C ../shen-lua checkout --detach 73d79136dd69033973657105db22d2a4c8ec37ce
           ../shen-lua/bin/shen -e '(version)'

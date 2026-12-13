@@ -4,7 +4,7 @@
 
 SHEN_GO ?= $(if $(wildcard ../shen-go/.bin/shen-go),../shen-go/.bin/shen-go,$(shell command -v shen-go 2>/dev/null || printf '%s' ../shen-go/.bin/shen-go))
 SHEN_GO_ABS := $(if $(findstring /,$(SHEN_GO)),$(abspath $(SHEN_GO)),$(shell command -v $(SHEN_GO) 2>/dev/null))
-BIFROST_IMPLS ?= shen-go,shen-cl,shen-lua
+BIFROST_IMPLS ?= shen-go,shen-jit,shen-lua
 export SHEN_GO
 VERSION ?= 0.2.0
 SOURCE_DATE_EPOCH ?= 0
