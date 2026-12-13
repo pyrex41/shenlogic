@@ -35,7 +35,7 @@ jobs:
         run: |
           set -eu
           git clone https://github.com/pyrex41/bifrost.git ../bifrost
-          git -C ../bifrost checkout --detach 4fd876ebb2d5427c750d8c2e059b54d08212373c
+          git -C ../bifrost checkout --detach e3ae091afabbf95aba717bc75d912814f2ecb45c
           go -C ../bifrost build -o .bin/bifrost .
 
       - name: Resolve pinned shen-cl and shen-lua checkouts
